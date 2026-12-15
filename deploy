@@ -12,12 +12,8 @@ aws cloudformation package \
     --output-template-file "${generated_template}" \
     --use-json
 
-code_uri="$(jq '.Resources.PocketCastsConverter.Properties.CodeUri' "${generated_template}" --raw-output --exit-status)"
-
 aws cloudformation deploy \
     --template-file "${generated_template}" \
     --stack-name "pocket-casts-fixer" \
     --capabilities CAPABILITY_IAM \
-    --no-fail-on-empty-changeset \
-    --parameter-overrides \
-    "DeploymentContentVersion=${code_uri}"
+    --no-fail-on-empty-changeset
