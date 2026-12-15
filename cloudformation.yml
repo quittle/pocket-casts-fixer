@@ -10,7 +10,7 @@ Resources:
       MemorySize: 128
       Timeout: 10
       Handler: index.handler
-      Runtime: nodejs22.x
+      Runtime: nodejs26.x
       FunctionUrlConfig:
         AuthType: NONE
         InvokeMode: BUFFERED
