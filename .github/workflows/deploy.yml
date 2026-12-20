@@ -26,6 +26,11 @@ jobs:
       - name: Check Lambda syntax
         run: node --check lambda/index.js
 
+      - name: Validate CloudFormation template
+        run: |
+          npm ci
+          npm test
+
       - name: Configure AWS Credentials
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: aws-actions/configure-aws-credentials@v6.3.2
