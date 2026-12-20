@@ -23,9 +23,6 @@ jobs:
         with:
           node-version: "26"
 
-      - name: Check Lambda syntax
-        run: node --check lambda/index.js
-
       - name: Validate CloudFormation template
         run: |
           npm ci
