@@ -1,6 +1,6 @@
-const fs = require('node:fs');
+import fs from 'node:fs';
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
     const rssUrl = event.queryStringParameters?.rssUrl;
     if (!rssUrl) {
         console.debug("Returning html");
