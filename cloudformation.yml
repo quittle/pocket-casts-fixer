@@ -1,11 +1,26 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: Pocket Casts Fixer Site
+
+Metadata:
+  com.aws.cloudformation.Context:
+    arch: "Single Lambda behind a public Function URL; fetches the RSS feed named by the rssUrl query parameter and rewrites broken pubDate elements so Pocket Casts can parse it"
 Resources:
   PocketCastsConverter:
     Type: AWS::Serverless::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: "Rewrites broken pubDate elements in fetched RSS feeds"
+        must:
+          - "Function URL stays public (AuthType NONE); Pocket Casts fetches it unauthenticated"
+          - "FunctionName stays pocket-casts-converter; the deploy role and log-group policy are scoped to it"
+        mutable: change-with-constraints
+        mutability:
+          FunctionName: must-never-change
     Properties:
       FunctionName: pocket-casts-converter
+      Tags:
+        Name: pocket-casts-converter
       CodeUri: lambda
       MemorySize: 128
       Timeout: 10
